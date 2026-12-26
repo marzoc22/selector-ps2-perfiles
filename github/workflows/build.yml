@@ -1,0 +1,23 @@
+name: Build PS2 ELF
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Build with PS2SDK
+        uses: ps2dev/ps2sdk@master
+        run: make
+
+      - name: Upload ELF artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: selector-ps2-elf
+          path: selector_perfiles.elf
