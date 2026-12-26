@@ -1,0 +1,16 @@
+EE_BIN = selector_perfiles.elf
+EE_OBJS = main.o
+
+EE_CFLAGS += -O2 -Wall
+EE_LIBS += -lc -lkernel
+
+all: $(EE_BIN)
+
+clean:
+	rm -f $(EE_BIN) $(EE_OBJS)
+
+$(EE_BIN): $(EE_OBJS)
+	$(EE_CC) $(EE_CFLAGS) -o $(EE_BIN) $(EE_OBJS) $(EE_LDFLAGS) $(EE_LIBS)
+
+include $(PS2SDK)/samples/Makefile.pref
+include $(PS2SDK)/samples/Makefile.eeglobal
